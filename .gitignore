@@ -1,0 +1,33 @@
+# Vivado generated directories
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.runs/
+*.gen/
+*.tmp/
+.Xil/
+xsim.dir/
+
+# Vivado logs, journals, and crash dumps
+*.jou
+*.log
+*.str
+*.dmp
+*.pb
+*.wdb
+*.vcd
+vivado*.jou
+vivado*.log
+vivado*.str
+webtalk*.jou
+webtalk*.log
+hs_err_pid*.log
+usage_statistics_webtalk.*
+
+# OS and editor temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
