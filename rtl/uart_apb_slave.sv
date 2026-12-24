@@ -7,7 +7,7 @@ module uart_apb_slave #(
     input  logic        PSEL,
     input  logic        PENABLE,
     input  logic        PWRITE,
-    input  logic [11:0] PADDR,
+    input  logic [31:0] PADDR,
     input  logic [31:0] PWDATA,
     output logic [31:0] PRDATA,
     output logic        PREADY,
@@ -56,12 +56,12 @@ module uart_apb_slave #(
     assign PSLVERR = 1'b0;
 
     assign apb_access       = PSEL && PENABLE;
-    assign txdata_wr_access = apb_access && PWRITE && (PADDR == ADDR_TXDATA);
+    assign txdata_wr_access = apb_access && PWRITE && (PADDR[11:0] == ADDR_TXDATA);
 
     assign PREADY = (txdata_wr_access && tx_en_reg && tx_busy_i) ? 1'b0 : 1'b1;
 
     assign apb_xfer_done  = apb_access && PREADY;
-    assign rxdata_rd_done = apb_xfer_done && !PWRITE && (PADDR == ADDR_RXDATA);
+    assign rxdata_rd_done = apb_xfer_done && !PWRITE && (PADDR[11:0] == ADDR_RXDATA);
 
     assign tx_start_o = txdata_wr_access && tx_en_reg && !tx_busy_i;
     assign tx_data_o  = PWDATA[7:0];
@@ -69,7 +69,7 @@ module uart_apb_slave #(
     always_comb begin
         PRDATA = 32'd0;
         if (PSEL && !PWRITE) begin
-            case (PADDR)
+            case (PADDR[11:0])
                 ADDR_CTRL:     PRDATA = {30'd0, rx_en_reg, tx_en_reg};
                 ADDR_STATUS:   PRDATA = {29'd0, rx_overrun_reg, rx_valid_reg, tx_ready_flag};
                 ADDR_RXDATA:   PRDATA = {24'd0, rx_data_reg};
@@ -87,7 +87,7 @@ module uart_apb_slave #(
             baud_div_active <= DEFAULT_BAUD_DIV;
         end else begin
             if (apb_xfer_done && PWRITE) begin
-                case (PADDR)
+                case (PADDR[11:0])
                     ADDR_CTRL: begin
                         tx_en_reg <= PWDATA[0];
                         rx_en_reg <= PWDATA[1];

@@ -19,7 +19,7 @@ Synthesizable SystemVerilog UART (8N1) peripheral with an AMBA APB3 slave interf
 └── README.md
 ```
 
-## Register Map (`PADDR[11:0]`, word-aligned)
+## Register Map (`PADDR[31:0]`, decodes `PADDR[11:0]` word-aligned offsets)
 
 | Offset | Register | Access | Description |
 | :--- | :--- | :--- | :--- |

@@ -7,7 +7,7 @@ module uart_top #(
     input  logic        PSEL,
     input  logic        PENABLE,
     input  logic        PWRITE,
-    input  logic [11:0] PADDR,
+    input  logic [31:0] PADDR,
     input  logic [31:0] PWDATA,
     output logic [31:0] PRDATA,
     output logic        PREADY,

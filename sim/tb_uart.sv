@@ -7,18 +7,18 @@ module tb_uart;
     localparam int unsigned EXP_DEF_DIV  = (CLK_FREQ_HZ + (8 * DEFAULT_BAUD)) / (16 * DEFAULT_BAUD);
     localparam time         CLK_PERIOD   = 10ns;
 
-    localparam logic [11:0] ADDR_CTRL     = 12'h000;
-    localparam logic [11:0] ADDR_STATUS   = 12'h004;
-    localparam logic [11:0] ADDR_TXDATA   = 12'h008;
-    localparam logic [11:0] ADDR_RXDATA   = 12'h00C;
-    localparam logic [11:0] ADDR_BAUD_DIV = 12'h010;
+    localparam logic [31:0] ADDR_CTRL     = 32'h43C0_0000;
+    localparam logic [31:0] ADDR_STATUS   = 32'h43C0_0004;
+    localparam logic [31:0] ADDR_TXDATA   = 32'h43C0_0008;
+    localparam logic [31:0] ADDR_RXDATA   = 32'h43C0_000C;
+    localparam logic [31:0] ADDR_BAUD_DIV = 32'h43C0_0010;
 
     logic        PCLK;
     logic        PRESETn;
     logic        PSEL;
     logic        PENABLE;
     logic        PWRITE;
-    logic [11:0] PADDR;
+    logic [31:0] PADDR;
     logic [31:0] PWDATA;
     logic [31:0] PRDATA;
     logic        PREADY;
@@ -67,7 +67,7 @@ module tb_uart;
         PSEL      = 1'b0;
         PENABLE   = 1'b0;
         PWRITE    = 1'b0;
-        PADDR     = 12'h000;
+        PADDR     = 32'h0000_0000;
         PWDATA    = 32'h0;
         uart_rx_i = 1'b1;
         repeat (5) @(posedge PCLK);
@@ -76,7 +76,7 @@ module tb_uart;
     endtask
 
     task automatic apb_write(
-        input  logic [11:0] addr,
+        input  logic [31:0] addr,
         input  logic [31:0] data,
         output int          wait_cycles
     );
@@ -103,7 +103,7 @@ module tb_uart;
     endtask
 
     task automatic apb_read(
-        input  logic [11:0] addr,
+        input  logic [31:0] addr,
         output logic [31:0] data
     );
         @(posedge PCLK);
